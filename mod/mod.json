@@ -1,6 +1,6 @@
 {
  "id": "digiseq-dt2",
- "version": "0.5",
+ "version": "0.6.1",
  "title": "DIGISEQ-DT2",
  "category": "Sequencer",
  "license": "GPL-2.0-or-later",
@@ -56,5 +56,8 @@
  ],
  "conflicts": [
   "digisnake-dt2"
- ]
+ ],
+ "resources": {
+  "core": "1.3"
+ }
 }

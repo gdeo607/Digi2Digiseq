@@ -29,14 +29,16 @@ held keys, live recording. The types are not saved with the project (PRINT keeps
 | | |
 |---|---|
 | Unit | Digitakt II, OS 1.17 |
-| Mods | **core-dt2 2.6.1** or later ([Digi2Core](https://github.com/gdeo607/Digi2Core): its pattern service) and this mod, `elemods/digiseq-dt2-0.5.elemod`. Core 2.4-2.6 crash the unit at boot: use 2.6.1 |
+| Mods | **core-dt2 1.3** (elekloader; the `core-dt2-1.3` branch of [gdeo607/elekloader](https://github.com/gdeo607/elekloader)), for its pattern service, and this mod, `elemods/digiseq-dt2-0.6.1.elemod` |
+| elekloader | the `dt2-stack` branch of [gdeo607/elekloader](https://github.com/gdeo607/elekloader): core 1.3, and the DSP memory kept below 0x200f5a74 |
 | Not with | `digisnake-dt2` (it conflicts: DIGISEQ replaces it) |
 
 Build the firmware from your own stock OS file:
 
 ```
 python -m elekloader.patch --stock Digitakt_II_OS1.17.syx \
-  --mod core-2.6.1.elemod --mod elemods/digiseq-dt2-0.5.elemod --out Digitakt_II_digiseq.syx
+  --mod core-1.3.elemod \
+  --mod elemods/digiseq-dt2-0.6.1.elemod --out Digitakt_II_digiseq.syx
 ```
 
 Never share the resulting .syx: it contains Elektron's OS.
@@ -46,13 +48,15 @@ Never share the resulting .syx: it contains Elektron's OS.
 | path | what |
 |---|---|
 | `mod/digiseq_dt2.c` | the sequencers (SNAKE, 185, ARP), PRINT, the keys, the encoders, the tick and the drawing |
-| `mod/core_pattern.h` | core 2.6.1's pattern service, which PRINT uses (a copy of Digi2Core's `core/pattern.h`) |
+| `mod/core_pattern.h` | core-dt2 1.3's pattern service, which PRINT uses (a copy of elekloader's `digitakt-mk2/pattern.h`) |
 | `mod/fire.s` | the entry into the audio and MIDI sequencing hooks |
 | `mod/mod.json` | the manifest: subscriptions, hook sites, conflicts |
 | `elemods/` | the built mod |
 
 ## Changes
 
+- **0.6.1**: on core-dt2 1.3's pattern service, in place of core 2.6.1's; the sequencers are 0.5's. Ran on a unit
+  with the same core additions (build M12A, 11 Nov 2026).
 - **0.5**: PRINT (TRIG + FUNC + REC) and its undo, on core 2.6.1's pattern service.
 - **0.4**: ARP starts from a trig's own NOTE and VEL locks.
 - **0.3**: ARP, from DIGISEQ for Digitakt 0.8 (0.3's ARP with 0.6's WALK 0 and 0.7's SCALE).
@@ -68,8 +72,8 @@ lock trigs kept, conditions cleared and the printed trigs saved with the project
   [DIGISNAKE for Digitakt](https://github.com/ClaidArremer/digitakt-digisnake).
 - SNAKE is after Maxime Dangles' **MDD Snake** and Make Noise's **René**; 185 is after **ML-185**, Nico Starke's free
   Max for Live device, itself after RYK's **M-185** for the Roland System 100m.
-- core-dt2 2.x ([Digi2Core](https://github.com/gdeo607/Digi2Core)) and irpina's
-  [elekloader](https://github.com/irpina/elekloader), which it is built with.
+- elekloader's core-dt2 (irpina's, with toonst's and our additions) and
+  [elekloader](https://github.com/elekloader/elekloader), which it is built with.
 - The Digitakt II adaptation (this repository): gdeo607.
 
 Licence: GPL-2.0-or-later (see `LICENSE`), as Robbie's DIGISEQ.
